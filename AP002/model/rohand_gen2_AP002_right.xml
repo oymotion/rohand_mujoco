@@ -93,9 +93,8 @@
       <joint name="th_root_link" pos="0 0 0" axis="0.976159 0.01293 0.21667" range="0 1.57" damping="0.05"/>
       <geom type="mesh" rgba="1 1 1 1" mesh="th_root_link"/>
       <body name="th_slider_connecting_link" pos="-0.03309 -0.015816 -0.018049">
-      <inertial pos="0 0 0" quat="1 0 0 0" mass="1e-06" diaginertia="1e-09 1e-09 1e-09"/>
+        <inertial pos="0 0 0" quat="1 0 0 0" mass="1e-06" diaginertia="1e-09 1e-09 1e-09"/>
         <joint name="th_slider_connecting_link" pos="0 0 0" axis="0.21669 0 -0.97624" damping="0.05"/>
-        <inertial pos="-0.000300374 -0.00530811 0.00782073" quat="0.381951 0.495717 -0.475895 0.617982" mass="0.886531" diaginertia="1.54015e-09 1.3854e-09 1.64213e-10"/>
         <geom type="mesh" rgba="1 1 1 1" mesh="th_slider_connecting_link"/>
         <body name="th_slider_link" pos="0.0027796 -0.010616 0.00041217">
           <inertial pos="0.00778492 -0.0066673 0.00181401" quat="0.681922 -0.630424 0.177128 -0.325844" mass="0.00435" diaginertia="1.39089e-07 5.33919e-07 6.60986e-07"/>
