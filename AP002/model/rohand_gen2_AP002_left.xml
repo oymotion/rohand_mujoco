@@ -1,5 +1,6 @@
 <mujoco model="rohand_left">
   <compiler angle="radian"/>
+  <option timestep="0.0005"/>
 
   <asset>
     <mesh name="base_link" content_type="model/stl" file="../assets/meshes_l/base_link.STL"/>
@@ -93,7 +94,7 @@
       <joint name="th_root_link" pos="0 0 0" axis="-0.976159 -0.01293 0.21667" range="0 1.57" damping="0.05"/>
       <geom type="mesh" rgba="1 1 1 1" mesh="th_root_link"/>
       <body name="th_slider_connecting_link" pos="-0.03309 -0.015816 0.018049">
-        <inertial pos="0 0 0" quat="1 0 0 0" mass="1e-06" diaginertia="1e-09 1e-09 1e-09"/>
+        <inertial pos="-0.000300374 -0.00530811 -0.00782073" quat="0.986992 -0.100104 -0.0161732 0.124757" mass="0.000625" diaginertia="1.08088e-08 3.53772e-08 4.39483e-08"/>
         <joint name="th_slider_connecting_link" pos="0 0 0" axis="-0.21669 0 -0.97624" damping="0.05"/>
         <geom type="mesh" rgba="1 1 1 1" mesh="th_slider_connecting_link"/>
         <body name="th_slider_link" pos="0.0027796 -0.010616 -0.00041217">
@@ -176,11 +177,11 @@
     <connect body1="th_distal_link" body2="th_proximal_link" anchor="-0.005 0.007 0.015" solimp="0.8 0.95 0.001" solref="0.005 1"/>
   </equality>
   <actuator>
-    <position name="index_finger" joint="if_proximal_link" kp="1" ctrlrange="0 1.45"/>
-    <position name="middle_finger" joint="mf_proximal_link" kp="1" ctrlrange="0 1.50"/>
-    <position name="ring_finger" joint="rf_proximal_link" kp="1" ctrlrange="0 1.44"/>
-    <position name="little_finger" joint="lf_proximal_link" kp="1" ctrlrange="0 1.44"/>
-    <position name="thumb_root" joint="th_root_link" kp="1" ctrlrange="0 1.57"/>
-    <position name="thumb" joint="th_slider_connecting_link" kp="1" ctrlrange="0 1.327"/>
+    <position name="index_finger" joint="if_proximal_link" kp="10" ctrlrange="0 1.45" kv="0.0511"/>
+    <position name="middle_finger" joint="mf_proximal_link" kp="10" ctrlrange="0 1.50" kv="0.0607"/>
+    <position name="ring_finger" joint="rf_proximal_link" kp="10" ctrlrange="0 1.44" kv="0.0509"/>
+    <position name="little_finger" joint="lf_proximal_link" kp="10" ctrlrange="0 1.44" kv="0.0377"/>
+    <position name="thumb_root" joint="th_root_link" kp="10" ctrlrange="0 1.57" kv="0.0416"/>
+    <position name="thumb" joint="th_slider_connecting_link" kp="10" ctrlrange="0 1.327" kv="0.0406"/>
   </actuator>
 </mujoco>

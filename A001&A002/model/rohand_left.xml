@@ -1,5 +1,6 @@
 <mujoco model="rohand_left">
   <compiler angle="radian" />
+  <option timestep="0.0005"/>
   <asset>
     <mesh name="base_link" content_type="model/stl" file="../assets/meshes_l/base_link.STL"/>
     <mesh name="if_proximal_link" content_type="model/stl" file="../assets/meshes_l/if_proximal_link.STL"/>
@@ -31,20 +32,20 @@
       <joint name="th_root_link" pos="0 0 0" axis="-1 0 0" range="0 1.57" ref="0.7" damping="0.05"/>
       <geom type="mesh" rgba="0.776471 0.756863 0.737255 1" mesh="th_root_link"/>
       <body name="th_slider_connecting_link" pos="-0.015016 0.0037711 -0.018412" quat="0.655204 -0.265906 0.65981 -0.254268" gravcomp="1">
-        <inertial pos="0 0 0" quat="1 0 0 0" mass="1e-06" diaginertia="1e-09 1e-09 1e-09"/>
+        <inertial pos="-0.00809998 0.00383247 -0.00282672" quat="0.949927 -0.312471 -1.69961e-05 -4.77654e-05" mass="0.000625" diaginertia="1.16071e-08 3.55404e-08 4.51436e-08"/>
         <joint name="th_slider_connecting_link" pos="0 0 0" axis="-1 0 0" range="0.0 1.0" ref="0.75" damping="0.03"/>
         <geom type="mesh" rgba="0.776471 0.756863 0.737255 1" mesh="th_slider_connecting_link"/>
         <body name="th_slider_link" pos="0 0.0088364 -0.0065175" gravcomp="1">
           <inertial pos="0.00778492 -0.0066673 0.00181401" quat="0.681922 -0.630424 0.177128 -0.325844" mass="0.00396" diaginertia="1.26619e-07 4.86051e-07 6.01725e-07"/>
-          <joint name="th_slider_link" pos="0 0 0" axis="-1 0 0" damping="0.05"/>
+          <joint name="th_slider_link" pos="0 0 0" axis="-1 0 0" damping="0.5"/>
           <geom type="mesh" rgba="0.776471 0.756863 0.737255 1" mesh="th_slider_link"/>
           <body name="th_connecting_link" pos="-0.00440345 0.0076881 -0.0314156" quat="0.803914 0.594745 0 0" gravcomp="1">
             <inertial pos="-0.00414748 0.00236523 -0.000914308" quat="0.700047 -0.669907 0.0796635 -0.234122" mass="0.00067" diaginertia="4.60262e-09 7.19999e-09 9.39987e-09"/>
-            <joint name="th_connecting_link" pos="0 0 0" axis="-1 0 0"/>
+            <joint name="th_connecting_link" pos="0 0 0" axis="-1 0 0" damping="0.5" />
             <geom type="mesh" rgba="0.776471 0.756863 0.737255 1" mesh="th_connecting_link"/>
             <body name="th_distal_link" pos="0.00295 -0.00981212 -0.00131618" gravcomp="1">
               <inertial pos="-0.00452082 0.0101282 -0.000840424" quat="0.680647 -0.628026 0.182029 -0.330406" mass="0.00787" diaginertia="2.86599e-07 4.42896e-07 4.93819e-07"/>
-              <joint name="th_distal_link" pos="0 0 0" axis="-1 0 0"/>
+              <joint name="th_distal_link" pos="0 0 0" axis="-1 0 0" damping="0.5" />
               <geom type="mesh" rgba="0.776471 0.756863 0.737255 1" mesh="th_distal_link"/>
             </body>
           </body>
@@ -173,11 +174,11 @@
     <connect body1="th_distal_link" body2="th_proximal_link" anchor="0 0.00027 0.0113" solimp="0.8 0.95 0.001" solref="0.005 1"/>
   </equality>
   <actuator>
-    <position name="index_finger" joint="if_proximal_link" kp="1" ctrlrange="0 1.44"/>
-    <position name="middle_finger" joint="mf_proximal_link" kp="1" ctrlrange="0 1.44"/>
-    <position name="ring_finger" joint="rf_proximal_link" kp="1" ctrlrange="0 1.44"/>
-    <position name="little_finger" joint="lf_proximal_link" kp="1" ctrlrange="0 1.44"/>
-    <position name="thumb_root" joint="th_root_link" kp="1" ctrlrange="0 1.57"/>
-    <position name="thumb" joint="th_slider_connecting_link" kp="1" ctrlrange="0.0 1.0"/>
+    <position name="index_finger" joint="if_proximal_link" kp="10" ctrlrange="0 1.44" kv="0.0256"/>
+    <position name="middle_finger" joint="mf_proximal_link" kp="10" ctrlrange="0 1.44" kv="0.0331"/>
+    <position name="ring_finger" joint="rf_proximal_link" kp="10" ctrlrange="0 1.44" kv="0.0279"/>
+    <position name="little_finger" joint="lf_proximal_link" kp="10" ctrlrange="0 1.44" kv="0.0247"/>
+    <position name="thumb_root" joint="th_root_link" kp="10" ctrlrange="0 1.57" kv="0.052"/>
+    <position name="thumb" joint="th_slider_connecting_link" kp="10" ctrlrange="0.0 1.0" kv="0.0509"/>
   </actuator>
 </mujoco>

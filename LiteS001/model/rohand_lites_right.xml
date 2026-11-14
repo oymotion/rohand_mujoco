@@ -1,5 +1,6 @@
 <mujoco model="rohand_right">
   <compiler angle="radian"/>
+  <option timestep="0.0002"/>
   <asset>
     <mesh name="base_link" content_type="model/stl" file="../assets/meshes_r/base_link.STL"/>
     <mesh name="if_proximal_link" content_type="model/stl" file="../assets/meshes_r/if_proximal_link.STL"/>
@@ -24,93 +25,93 @@
 
   <worldbody>
     <body name="base_link" gravcomp="1">
-      <inertial pos="-0.0658808 0.000338733 0.000829642" quat="0.970769 -0.019495 0.0233824 -0.238079" mass="0.36527" diaginertia="0.000124045 0.000195126 0.00029651"/>
+      <inertial pos="-0.0545223 0.00285485 0.000774376" quat="0.964472 0.0233404 0.0234805 0.262103" mass="0.36527" diaginertia="0.000125696 0.000172406 0.000246067"/>
       <geom type="mesh" rgba="1 1 1 1" mesh="base_link"/>
     </body>
     <body name="if_proximal_link" pos="-0.10885 -0.022559 0.0030149">
-      <inertial pos="-0.0159452 0.00146591 -0.0026052" quat="0.996632 -0.040746 0.0454796 -0.0547296" mass="0.00818" diaginertia="2.96799e-07 7.56656e-07 8.09749e-07"/>
-      <joint name="if_proximal_link" pos="0 0 0" axis="0.0358601 -0.995591 -0.0866701" damping="0.03"/>
+      <inertial pos="-0.0160095 -0.000349486 -0.00260441" quat="0.0424626 -0.997931 -0.0198303 0.0440241" mass="0.00818" diaginertia="2.96779e-07 7.56709e-07 8.09797e-07"/>
+      <joint name="if_proximal_link" pos="0 0 0" axis="0.0358601 -0.995591 -0.0866701" damping="0.01"/>
       <geom type="mesh" rgba="1 1 1 1" mesh="if_proximal_link"/>
       <body name="if_distal_link" pos="-0.03264 -0.00084447 -0.00035932">
-        <inertial pos="-0.0195361 0.00200903 -0.00436242" quat="0.671086 -0.735427 -0.0226523 -0.090979" mass="0.00429" diaginertia="6.76668e-08 4.75251e-07 4.771e-07"/>
+        <inertial pos="-0.0196301 -0.000640492 -0.00436108" quat="0.673534 0.734486 -0.0482578 0.0674763" mass="0.00429" diaginertia="6.76679e-08 4.75242e-07 4.77096e-07"/>
         <joint name="if_distal_link" pos="0 0 0" axis="-0.0358601 0.995591 0.0866701" damping="0.01"/>
         <geom type="mesh" rgba="1 1 1 1" mesh="if_distal_link"/>
       </body>
     </body>
     <body name="if_connecting_link" pos="-0.11575 -0.023152 0.006969">
-      <inertial pos="-0.0139984 0.000921876 -0.00646817" quat="0.65666 -0.730652 -0.0973791 -0.159568" mass="0.00125" diaginertia="1.97144e-09 1.46029e-07 1.47867e-07"/>
+      <inertial pos="-0.0140289 5.77054e-05 -0.00646747" quat="0.661837 0.726807 -0.122825 0.136515" mass="0.00125" diaginertia="1.97142e-09 1.46029e-07 1.47867e-07"/>
       <joint name="if_connecting_link" pos="0 0 0" axis="-0.0358601 0.995591 0.0866701"/>
       <geom type="mesh" rgba="1 1 1 1" mesh="if_connecting_link"/>
     </body>
     <body name="mf_proximal_link" pos="-0.11096 -0.0042498 0.0069142">
-      <inertial pos="-0.0184871 0.000663995 -0.00413873" quat="0.999831 -0.00145642 -0.0035412 -0.0179763" mass="0.00818" diaginertia="2.97701e-07 9.34905e-07 9.63551e-07"/>
-      <joint name="mf_proximal_link" pos="0 0 0" axis="-0.0341809 -0.999416 0.000165019" damping="0.03"/>
+      <inertial pos="-0.0184904 0.000627861 -0.00413935" quat="0.99985 0.00141815 -0.0035857 -0.0169117" mass="0.00818" diaginertia="2.97672e-07 9.35123e-07 9.63773e-07"/>
+      <joint name="mf_proximal_link" pos="0 0 0" axis="-0.0341809 -0.999416 0.000165019" damping="0.01"/>
       <geom type="mesh" rgba="1 1 1 1" mesh="mf_proximal_link"/>
       <body name="mf_distal_link" pos="-0.037403 0.0015832 -0.0023459">
-        <inertial pos="-0.0193184 0.00116855 -0.00549272" quat="0.701676 -0.703342 -0.064154 -0.0940476" mass="0.00531" diaginertia="8.37573e-08 5.88254e-07 5.90545e-07"/>
+        <inertial pos="-0.0193532 0.000182847 -0.00549439" quat="0.701118 -0.704085 -0.0695625 -0.0886515" mass="0.00531" diaginertia="8.37587e-08 5.88235e-07 5.90531e-07"/>
         <joint name="mf_distal_link" pos="0 0 0" axis="0.0255421 0.999673 0.0010432" damping="0.01"/>
         <geom type="mesh" rgba="1 1 1 1" mesh="mf_distal_link"/>
       </body>
     </body>
     <body name="mf_connecting_link" pos="-0.11788 -0.0040127 0.010884">
-      <inertial pos="-0.0159076 0.000569264 -0.00759578" quat="0.691835 -0.696505 -0.121646 -0.146447" mass="0.00125" diaginertia="1.89258e-09 1.91069e-07 1.92828e-07"/>
-      <joint name="mf_connecting_link" pos="0 0 0" axis="0.0341809 0.999416 -0.000165019" />
+      <inertial pos="-0.0159082 0.00054282 -0.00759651" quat="0.691828 -0.696526 -0.122206 -0.145918" mass="0.00125" diaginertia="1.8926e-09 1.91069e-07 1.92828e-07"/>
+      <joint name="mf_connecting_link" pos="0 0 0" axis="0.0341809 0.999416 -0.000165019"/>
       <geom type="mesh" rgba="1 1 1 1" mesh="mf_connecting_link"/>
     </body>
     <body name="rf_proximal_link" pos="-0.1076 0.013828 0.0062414">
-      <inertial pos="-0.0160016 -0.00054785 -0.00261554" quat="0.000567441 0.998918 0.0170297 -0.0432793" mass="0.00818" diaginertia="2.96795e-07 7.56659e-07 8.09754e-07"/>
-      <joint name="rf_proximal_link" pos="0 0 0" axis="-0.10384 -0.994594 -0.000157891" damping="0.03"/>
+      <inertial pos="-0.0159252 0.00166363 -0.00261489" quat="0.997711 0.0022391 0.0432263 -0.0519561" mass="0.00818" diaginertia="2.96778e-07 7.56705e-07 8.09796e-07"/>
+      <joint name="rf_proximal_link" pos="0 0 0" axis="-0.10384 -0.994594 -0.000157891" damping="0.01"/>
       <geom type="mesh" rgba="1 1 1 1" mesh="rf_proximal_link"/>
       <body name="rf_distal_link" pos="-0.032444 0.0036877 -0.00038717">
-        <inertial pos="-0.0196407 -0.000199468 -0.0043528" quat="0.703529 0.705701 -0.0489206 0.0681131" mass="0.00449" diaginertia="7.08219e-08 4.97417e-07 4.99354e-07"/>
+        <inertial pos="-0.0195774 0.00156972 -0.00435153" quat="0.701401 -0.706309 -0.0243255 -0.0925896" mass="0.00449" diaginertia="7.0829e-08 4.97418e-07 4.99354e-07"/>
         <joint name="rf_distal_link" pos="0 0 0" axis="0.0953304 0.995444 0.00187041" damping="0.01"/>
         <geom type="mesh" rgba="1 1 1 1" mesh="rf_distal_link"/>
       </body>
     </body>
     <body name="rf_connecting_link" pos="-0.11448 0.014546 0.01021">
-      <inertial pos="-0.0140091 -0.000479662 -0.00649301" quat="0.692709 0.697052 -0.118489 0.142244" mass="0.00125" diaginertia="1.97144e-09 1.46029e-07 1.47867e-07"/>
+      <inertial pos="-0.0139417 0.00145667 -0.00649233" quat="0.687321 -0.700768 -0.0940494 -0.166338" mass="0.00125" diaginertia="1.97142e-09 1.46029e-07 1.47867e-07"/>
       <joint name="rf_connecting_link" pos="0 0 0" axis="0.10384 0.994594 0.000157891"/>
       <geom type="mesh" rgba="1 1 1 1" mesh="rf_connecting_link"/>
     </body>
     <body name="lf_proximal_link" pos="-0.1033 0.031912 0.0039331">
-      <inertial pos="-0.0143163 -0.00109212 -0.00334434" quat="0.997722 0.0424055 0.0191098 0.0488565" mass="0.0076" diaginertia="2.75672e-07 5.83216e-07 6.34092e-07"/>
-      <joint name="lf_proximal_link" pos="0 0 0" axis="-0.1649 -0.982492 0.0867081" damping="0.03"/>
+      <inertial pos="-0.0142053 0.00208835 -0.00334417" quat="0.995401 -0.0417318 0.0205757 -0.0837353" mass="0.0076" diaginertia="2.75662e-07 5.83192e-07 6.34088e-07"/>
+      <joint name="lf_proximal_link" pos="0 0 0" axis="-0.1649 -0.982492 0.0867081" damping="0.01"/>
       <geom type="mesh" rgba="1 1 1 1" mesh="lf_proximal_link"/>
       <body name="lf_distal_link" pos="-0.028549 0.0048912 -0.00234">
-        <inertial pos="-0.0138444 -0.00050695 -0.00586572" quat="0.653489 0.730974 -0.10759 0.164484" mass="0.00319" diaginertia="4.30598e-08 1.84568e-07 1.86248e-07"/>
+        <inertial pos="-0.0138954 0.00139953 -0.00580129" quat="0.869424 -0.455354 -0.138297 -0.132774" mass="0.00319" diaginertia="5.31838e-08 1.85899e-07 1.96295e-07"/>
         <joint name="lf_distal_link" pos="0 0 0" axis="0.1649 0.982492 -0.0867081" damping="0.01"/>
         <geom type="mesh" rgba="1 1 1 1" mesh="lf_distal_link"/>
       </body>
     </body>
     <body name="lf_connecting_link" pos="-0.11007 0.033397 0.0078874">
-      <inertial pos="-0.0117585 -0.000496792 -0.00732304" quat="0.646343 0.722473 -0.146243 0.197199" mass="0.00125" diaginertia="1.99773e-09 1.21032e-07 1.22896e-07"/>
+      <inertial pos="-0.0116951 0.00131659 -0.00732304" quat="0.63906 -0.72714 -0.120916 -0.219657" mass="0.00125" diaginertia="1.99772e-09 1.21032e-07 1.22896e-07"/>
       <joint name="lf_connecting_link" pos="0 0 0" axis="0.1649 0.982492 -0.0867081"/>
       <geom type="mesh" rgba="1 1 1 1" mesh="lf_connecting_link"/>
     </body>
     <body name="th_root_link" pos="-0.046829 -0.015748 -0.020109">
-      <inertial pos="0.00272961 0.00562024 -0.00109272" quat="0.384835 0.142331 0.621096 0.667746" mass="0.01516" diaginertia="7.09731e-07 1.69624e-06 1.9693e-06"/>
+      <inertial pos="0.00233053 -0.00579711 -0.00109272" quat="0.62569 -0.680781 -0.361273 0.120548" mass="0.01516" diaginertia="7.09733e-07 1.69625e-06 1.9693e-06"/>
       <joint name="th_root_link" pos="0 0 0" axis="0.974613 -0.0347511 0.221181" range="0 1.57" damping="0.05"/>
       <geom type="mesh" rgba="1 1 1 1" mesh="th_root_link"/>
       <body name="th_slider_connecting_link" pos="-0.012897 -0.014671 -0.013425">
-        <inertial pos="0 0 0" quat="1 0 0 0" mass="1e-06" diaginertia="1e-09 1e-09 1e-09"/>
-        <joint name="th_slider_connecting" pos="0 0 0" axis="0.22103 -0.00824012 -0.975232" damping="0.03"/>
+        <inertial pos="-0.000608339 -0.00531336 0.00790423" quat="-0.0779174 0.992127 0.097463 -0.0106514" mass="0.000625" diaginertia="1.08242e-08 3.53667e-08 4.39529e-08"/>
+        <joint name="th_slider_connecting" pos="0 0 0" axis="0.22103 -0.00824012 -0.975232" damping="0.01"/>
         <geom type="mesh" rgba="0.72549 0.752941 0.854902 1" mesh="th_slider_connecting_link"/>
         <body name="th_slider_link" pos="0.00223101 -0.0107548 0.000596516">
-          <inertial pos="0.00778492 -0.0066673 0.00181401" quat="0.681922 -0.630424 0.177128 -0.325844" mass="0.00327" diaginertia="1.04556e-07 4.0136e-07 4.96879e-07"/>
+          <inertial pos="0.00741008 0.00533844 0.00163479" quat="0.636227 -0.692889 -0.301823 0.154997" mass="0.00327" diaginertia="9.80889e-08 3.71056e-07 4.6059e-07"/>
           <joint name="th_slider_link" pos="0 0 0" axis="-0.22103 0.00824009 0.975232" damping="0.05"/>
           <geom type="mesh" rgba="1 1 1 1" mesh="th_slider_link"/>
           <body name="th_connecting_link" pos="-0.026064 -0.020473 0.0019543">
-            <inertial pos="-0.00414748 0.00236523 -0.000914308" quat="0.700047 -0.669907 0.0796635 -0.234122" mass="0.00055" diaginertia="3.77827e-09 5.91044e-09 7.71632e-09"/>
-            <joint name="th_connecting_link" pos="0 0 0" axis="0.22103 -0.00824012 -0.975232" range="-0.37 0" damping="0.05"/>
+            <inertial pos="-0.00506187 -0.0024009 -0.000769925" quat="0.7078 0.67228 0.0561961 0.209526" mass="0.00055" diaginertia="3.85883e-09 6.78893e-09 8.43065e-09"/>
+            <joint name="th_connecting_link" pos="0 0 0" axis="0.22103 -0.00824012 -0.975232" damping="0.05"/>
             <geom type="mesh" rgba="1 1 1 1" mesh="th_connecting_link"/>
             <body name="th_distal_link" pos="-0.009638 -0.0033627 0.0048162">
-              <inertial pos="-0.00452082 0.0101282 -0.000840424" quat="0.680647 -0.628026 0.182029 -0.330406" mass="0.00535" diaginertia="1.94829e-07 3.01079e-07 3.35696e-07"/>
-              <joint name="th_distal_link" pos="0 0 0" axis="0.22103 -0.00824002 -0.975232" />
+              <inertial pos="-0.00521741 -0.00978817 -0.000840497" quat="0.633999 -0.691781 -0.306407 0.16" mass="0.00535" diaginertia="1.94828e-07 3.0108e-07 3.35716e-07"/>
+              <joint name="th_distal_link" pos="0 0 0" axis="0.22103 -0.00824002 -0.975232"/>
               <geom type="mesh" rgba="1 1 1 1" mesh="th_distal_link"/>
             </body>
           </body>
           <body name="th_proximal_link" pos="0.0010604 0.0010831 0.0018699">
-            <inertial pos="-0.0177884 0.0114288 0.00377712" quat="0.952688 0.0282523 -0.108253 -0.28261" mass="0.0407" diaginertia="2.39875e-06 1.17399e-05 1.33967e-05"/>
+            <inertial pos="-0.0182117 -0.0101707 0.00231404" quat="0.96198 -0.032004 -0.107199 0.249156" mass="0.0407" diaginertia="2.39881e-06 1.17397e-05 1.33967e-05"/>
             <joint name="th_proximal_link" pos="0 0 0" axis="-0.78534 -0.59441 -0.17297" type="slide" damping="0.5"/>
             <geom type="mesh" rgba="1 1 1 1" mesh="th_proximal_link"/>
           </body>
@@ -178,11 +179,11 @@
   </equality>
   
   <actuator>
-    <position name="index_finger" joint="if_proximal_link" kp="1" ctrlrange="0 1.57"/>
-    <position name="middle_finger" joint="mf_proximal_link" kp="1" ctrlrange="0 1.57"/>
-    <position name="ring_finger" joint="rf_proximal_link" kp="1" ctrlrange="0 1.57"/>
-    <position name="little_finger" joint="lf_proximal_link" kp="1" ctrlrange="0 1.5 "/>
-    <position name="thumb_root" joint="th_root_link" kp="1" ctrlrange="0 1.57"/>
-    <position name="thumb" joint="th_slider_connecting" kp="1" ctrlrange="0 1.3"/>
+    <position name="index_finger" joint="if_proximal_link" kp="10" ctrlrange="0 1.57" kv="0.0247"/>
+    <position name="middle_finger" joint="mf_proximal_link" kp="10" ctrlrange="0 1.57" kv="0.0296"/>
+    <position name="ring_finger" joint="rf_proximal_link" kp="10" ctrlrange="0 1.57" kv="0.0251"/>
+    <position name="little_finger" joint="lf_proximal_link" kp="10" ctrlrange="0 1.5 " kv="0.0185"/>
+    <position name="thumb_root" joint="th_root_link" kp="10" ctrlrange="0 1.57" kv="0.0573"/>
+    <position name="thumb" joint="th_slider_connecting" kp="10" ctrlrange="0 1.3" kv="0.0477"/>
   </actuator>
 </mujoco>
